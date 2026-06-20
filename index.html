@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa Conceptual: Sesiones y Cookies en PHP</title>
+    <!-- Tailwind CSS para el diseño de la interfaz -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Mermaid.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <!-- D3.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+    <!-- GoJS CDN (Incluido para demostración de arquitectura multi-librería) -->
+    <script src="https://cdn.jsdelivr.net/npm/gojs@3.0.2/release/go.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+        }
+        /* Personalización de los nodos de Mermaid para soportar HTML de forma limpia */
+        .node text {
+            font-family: 'Inter', sans-serif !important;
+            font-weight: 600 !important;
+        }
+        /* Estilos específicos para D3 */
+        .link {
+            fill: none;
+            stroke: #334155;
+            stroke-width: 2px;
+            stroke-dasharray: 4;
+        }
+        .node-d3 circle {
+            stroke-width: 3px;
+            transition: all 0.3s ease;
+        }
+        .node-d3:hover circle {
+            transform: scale(1.2);
+            cursor: pointer;
+        }
+        .node-d3 text {
+            font-size: 11px;
+            fill: #e2e8f0;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col overflow-x-hidden">
+
+    <!-- Encabezado Principal -->
+    <header class="border-b border-slate-800 bg-slate-900/50 backdrop-blur px-6 py-4 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+        <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-indigo-400 bg-indigo-950 px-2.5 py-1 rounded-full border border-indigo-800/50">PHP Web Architecture</span>
+            <h1 class="text-2xl font-bold mt-2 text-white tracking-tight">Mapa Conceptual de Sesiones y Cookies</h1>
+            <p class="text-slate-400 text-sm mt-0.5">Gestión de estado y persistencia de datos en el entorno del servidor y cliente.</p>
+        </div>
+        <!-- Paleta de Colores de Referencia -->
+        <div class="flex flex-wrap gap-2 bg-slate-950 p-2 rounded-xl border border-slate-800">
+            <div class="flex items-center gap-1.5 px-2 py-1 bg-blue-950 border border-blue-800 text-blue-300 text-xs font-medium rounded-md"><span class="w-2 height w-2 h-2 rounded-full bg-blue-500"></span> Azul</div>
+            <div class="flex items-center gap-1.5 px-2 py-1 bg-amber-950 border border-amber-800 text-amber-300 text-xs font-medium rounded-md"><span class="w-2 h-2 rounded-full bg-amber-500"></span> Amarillo</div>
+            <div class="flex items-center gap-1.5 px-2 py-1 bg-emerald-950 border border-emerald-800 text-emerald-300 text-xs font-medium rounded-md"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> Verde</div>
+            <div class="flex items-center gap-1.5 px-2 py-1 bg-rose-950 border border-rose-800 text-rose-300 text-xs font-medium rounded-md"><span class="w-2 h-2 rounded-full bg-rose-500"></span> Rojo</div>
+            <div class="flex items-center gap-1.5 px-2 py-1 bg-purple-950 border border-purple-800 text-purple-300 text-xs font-medium rounded-md"><span class="w-2 h-2 rounded-full bg-purple-500"></span> Morado</div>
+            <div class="flex items-center gap-1.5 px-2 py-1 bg-orange-950 border border-orange-800 text-orange-300 text-xs font-medium rounded-md"><span class="w-2 h-2 rounded-full bg-orange-500"></span> Naranja</div>
+            <div class="flex items-center gap-1.5 px-2 py-1 bg-pink-950 border border-pink-800 text-pink-300 text-xs font-medium rounded-md"><span class="w-2 h-2 rounded-full bg-pink-500"></span> Rosa</div>
+        </div>
+    </header>
+
+    <!-- Contenedor Principal / Workspace -->
+    <main class="flex-1 grid grid-cols-1 xl:grid-cols-4 gap-6 p-6">
+        
+        <!-- Panel Lateral Izquierdo: Selectores de Librería e Información -->
+        <div class="xl:col-span-1 flex flex-col gap-6">
+            
+            <!-- Selector de Librerías -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl">
+                <h2 class="text-sm font-semibold text-slate-300 mb-3 flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" /></svg>
+                    Motor de Renderizado
+                </h2>
+                <div class="flex flex-col gap-2">
+                    <button onclick="switchTab('mermaid-view')" id="btn-mermaid-view" class="w-full text-left px-4 py-3 rounded-xl bg-indigo-600 text-white font-medium shadow-lg shadow-indigo-600/20 transition-all flex justify-between items-center group">
+                        <span>Mermaid.js Diagram</span>
+                        <span class="text-xs bg-indigo-700 px-2 py-0.5 rounded text-indigo-200 group-hover:text-white">Activo</span>
+                    </button>
+                    <button onclick="switchTab('d3-view')" id="btn-d3-view" class="w-full text-left px-4 py-3 rounded-xl bg-slate-800 text-slate-400 hover:text-slate-200 hover:bg-slate-700/50 font-medium transition-all flex justify-between items-center">
+                        <span>D3.js Custom Tree</span>
+                        <span class="text-xs bg-slate-900 px-2 py-0.5 rounded text-slate-500">Alternativo</span>
+                    </button>
+                    <button onclick="switchTab('gojs-view')" id="btn-gojs-view" class="w-full text-left px-4 py-3 rounded-xl bg-slate-800 text-slate-400 hover:text-slate-200 hover:bg-slate-700/50 font-medium transition-all flex justify-between items-center">
+                        <span>GoJS Matrix Layout</span>
+                        <span class="text-xs bg-slate-900 px-2 py-0.5 rounded text-slate-500">Alternativo</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Panel de Detalles Dinámicos -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl flex-1 flex flex-col">
+                <h3 class="text-sm font-semibold text-slate-300 mb-3 flex items-center gap-2 border-b border-slate-800 pb-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                    Ficha Técnica e Inspector
+                </h3>
+                <div id="inspector-content" class="text-sm text-slate-400 space-y-4 flex-1 overflow-y-auto pr-1">
+                    <p class="italic text-slate-500">Selecciona o pasa el cursor sobre los elementos del mapa interactivo para desplegar el análisis detallado de la arquitectura de sesión y almacenamiento local.</p>
+                    <div class="p-4 bg-slate-950 rounded-xl border border-slate-800">
+                        <span class="text-xs font-bold text-indigo-400 block uppercase mb-1">Estrategia General</span>
+                        <p class="text-xs text-slate-400 leading-relaxed">El protocolo HTTP es 'stateless' (sin estado). PHP implementa cookies y sesiones para permitir aplicaciones dinámicas que recuerden al usuario entre peticiones secuenciales.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel Central/Derecho: Lienzo del Mapa Conceptual -->
+        <div class="xl:col-span-3 bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl flex flex-col min-h-[600px] relative overflow-hidden">
+            
+            <!-- Vista 1: Mermaid.js -->
+            <div id="mermaid-view" class="tab-content w-full h-full flex items-center justify-center overflow-auto">
+                <div class="mermaid w-full flex justify-center">
+                    graph TD
+                        %% Definición del Nodo Raíz
+                        ROOT[SESIONES Y COOKIES EN PHP]
+                        
+                        %% Ramas Principales
+                        ROOT --> SESIONES[SESIONES]
+                        ROOT --> COOKIES[COOKIES]
+                        ROOT --> COMPARACION[COMPARACIÓN]
+                        
+                        %% Subnodos de Sesiones
+                        SESIONES --> S1(session_start)
+                        SESIONES --> S2(var_superglobal $_SESSION)
+                        SESIONES --> S3(Almacenamiento en Servidor)
+                        SESIONES --> S4(Seguridad Avanzada)
+                        SESIONES --> S5(session_destroy)
+                        
+                        %% Subnodos de Cookies
+                        COOKIES --> C1(setcookie)
+                        COOKIES --> C2(var_superglobal $_COOKIE)
+                        COOKIES --> C3(Almacenamiento en Navegador)
+                        COOKIES --> C4(Caducidad Personalizada)
+                        COOKIES --> C5(Dominio y Ruta)
+                        
+                        %% Subnodos de Comparación
+                        COMPARACION --> CP1(Persistencia Temporal/Fija)
+                        COMPARACION --> CP2(Seguridad de Datos)
+                        COMPARACION --> CP3(Rendimiento de Red)
+                        COMPARACION --> CP4(Casos de Uso Comunes)
+
+                        %% Asignación de Estilos Clásicos e Individuales con la paleta solicitada
+                        %% Azul: ROOT, S1, C1, CP2
+                        style ROOT fill:#2563EB,stroke:#3b82f6,stroke-width:2px,color:#fff
+                        style S1 fill:#2563EB,stroke:#3b82f6,stroke-width:1px,color:#fff
+                        style C1 fill:#2563EB,stroke:#3b82f6,stroke-width:1px,color:#fff
+                        style CP2 fill:#2563EB,stroke:#3b82f6,stroke-width:1px,color:#fff
+
+                        %% Amarillo: S2, C2, CP3
+                        style S2 fill:#D97706,stroke:#f59e0b,stroke-width:1px,color:#fff
+                        style C2 fill:#D97706,stroke:#f59e0b,stroke-width:1px,color:#fff
+                        style CP3 fill:#D97706,stroke:#f59e0b,stroke-width:1px,color:#fff
+
+                        %% Verde: SESIONES, S3, C3, CP4
+                        style SESIONES fill:#059669,stroke:#10b981,stroke-width:2px,color:#fff
+                        style S3 fill:#059669,stroke:#10b981,stroke-width:1px,color:#fff
+                        style C3 fill:#059669,stroke:#10b981,stroke-width:1px,color:#fff
+                        style CP4 fill:#059669,stroke:#10b981,stroke-width:1px,color:#fff
+
+                        %% Rojo: S4, C4
+                        style S4 fill:#DC2626,stroke:#ef4444,stroke-width:1px,color:#fff
+                        style C4 fill:#DC2626,stroke:#ef4444,stroke-width:1px,color:#fff
+
+                        %% Morado: S5, C5
+                        style S5 fill:#7C3AED,stroke:#8b5cf6,stroke-width:1px,color:#fff
+                        style C5 fill:#7C3AED,stroke:#8b5cf6,stroke-width:1px,color:#fff
+
+                        %% Naranja: COMPARACION, COOKIES
+                        style COMPARACION fill:#EA580C,stroke:#f97316,stroke-width:2px,color:#fff
+                        style COOKIES fill:#EA580C,stroke:#f97316,stroke-width:2px,color:#fff
+
+                        %% Rosa: CP1
+                        style CP1 fill:#DB2777,stroke:#ec4899,stroke-width:1px,color:#fff
+
+                        %% Vinculación de Interacción por Click/Hover ficticio mediante clases
+                        classDef default font-family:'Inter',color:#fff,stroke-width:2px;
+                </div>
+            </div>
+
+            <!-- Vista 2: D3.js (Arbol Interactivo Avanzado) -->
+            <div id="d3-view" class="tab-content hidden w-full h-full flex items-center justify-center bg-slate-950 rounded-xl">
+                <svg id="d3-canvas" class="w-full h-[550px]"></svg>
+            </div>
+
+            <!-- Vista 3: GoJS (Estructura de Matriz Ortogonal) -->
+            <div id="gojs-view" class="tab-content hidden w-full h-full flex flex-col bg-slate-950 rounded-xl p-4">
+                <div id="gojs-canvas" class="w-full flex-1 h-[500px] border border-slate-800 rounded-lg"></div>
+                <p class="text-[10px] text-slate-500 mt-2 text-center">Lienzo interactivo escalable y ruteado automáticamente mediante GoJS Layout Engine.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Datos Estructurados e Información Técnica Extendida -->
+    <script>
+        const nodeDataDetails = {
+            "SESIONES Y COOKIES EN PHP": {
+                title: "Sesiones y Cookies en PHP",
+                desc: "Los dos pilares fundamentales del manejo de estados en aplicaciones web PHP. Permiten mantener datos de usuario cruzando múltiples peticiones de páginas consecutivas.",
+                extra: "Las cookies viven exclusivamente en el cliente, mientras que las sesiones vinculan un identificador del cliente con datos residentes en el almacenamiento seguro del servidor."
+            },
+            "SESIONES": {
+                title: "Mecanismo de Sesión en PHP",
+                desc: "Almacenamiento de variables en el servidor web. Son ideales para resguardar información confidencial como credenciales de acceso, estados de autenticación y transacciones financieras de forma opaca al cliente.",
+                extra: "PHP genera de forma nativa un token único aleatorio llamado PHPSESSID enviado como cookie temporal de sesión al navegador."
+            },
+            "COOKIES": {
+                title: "Mecanismo de Cookies HTTP",
+                desc: "Pequeños archivos de texto plano que un servidor web solicita almacenar en el disco duro o memoria del navegador del usuario final.",
+                extra: "Tienen un límite de capacidad estricto de 4KB por cookie y un máximo de cookies por dominio. Viajan en las cabeceras HTTP en cada petición de recurso."
+            },
+            "COMPARACIÓN": {
+                title: "Matriz de Comparación Técnica",
+                desc: "Evaluación analítica entre el almacenamiento del lado del servidor (Sesiones) y el almacenamiento del lado del cliente (Cookies).",
+                extra: "La elección del método afecta directamente la escalabilidad horizontal de los servidores, el consumo de ancho de banda y los vectores de ataque expuestos de la aplicación web."
+            },
+            "session_start": {
+                title: "Función session_start()",
+                desc: "Instrucción obligatoria que inicializa una nueva sesión o reanuda la sesión existente basada en el identificador actual transmitido vía petición HTTP (cookie o GET/POST).",
+                extra: "Debe ser invocada antes de enviar cualquier salida HTML o espacio en blanco al navegador del cliente para evitar errores del tipo 'Headers already sent'."
+            },
+            "var_superglobal $_SESSION": {
+                title: "Arreglo Superglobal $_SESSION",
+                desc: "Arreglo asociativo nativo donde se registran las variables globales de la sesión actual que estarán disponibles para el script en ejecuciones subsiguientes.",
+                extra: "Ejemplo: $_SESSION['usuario_id'] = 42; Almacena el número de forma binaria o serializada internamente en los archivos temporales del sistema operativo del servidor."
+            },
+            "Almacenamiento en Servidor": {
+                title: "Persistencia Física del Servidor",
+                desc: "Por defecto, PHP guarda las sesiones en archivos planos dentro del directorio temporal del sistema operativo (/tmp o similar definido en php.ini como session.save_path).",
+                extra: "Para sistemas distribuidos de alta concurrencia, este almacenamiento se suele redirigir a bases de datos en memoria como Redis o Memcached."
+            },
+            "Seguridad Avanzada": {
+                title: "Seguridad y Blindaje de Sesión",
+                desc: "Mitigación de riesgos críticos como la suplantación de identidad (Session Hijacking) y la fijación de sesión (Session Fixation).",
+                extra: "Se recomienda activar las directivas: session.cookie_httponly = 1 (evita lectura por JavaScript) y session.cookie_secure = 1 (obliga transmisión exclusiva bajo HTTPS)."
+            },
+            "session_destroy": {
+                title: "Función session_destroy()",
+                desc: "Destruye completamente toda la información residual asociada con la sesión actual almacenada en el disco del servidor.",
+                extra: "Nota: No borra las variables globales en el script actual de forma inmediata ni elimina la cookie del navegador de forma automática; requiere limpiar el arreglo $_SESSION = array();"
+            },
+            "setcookie": {
+                title: "Función setcookie()",
+                desc: "Define y envía una cookie para ser grabada en el cliente junto con el resto de las cabeceras de respuesta HTTP.",
+                extra: "Estructura: setcookie(nombre, valor, expira, ruta, dominio, secure, httponly). Al igual que los inicios de sesión, debe declararse antes de cualquier salida de texto."
+            },
+            "var_superglobal $_COOKIE": {
+                title: "Arreglo Superglobal $_COOKIE",
+                desc: "Arreglo asociativo que recopila las cookies pasadas al script actual mediante las cabeceras HTTP del cliente.",
+                extra: "Los datos contenidos son de lectura directa y reflejan el estado con el que el usuario cargó la página."
+            },
+            "Almacenamiento en Navegador": {
+                title: "Capacidad y Limitación en Cliente",
+                desc: "Las cookies se guardan localmente. Cualquiera con acceso al equipo físico del cliente o mediante ataques XSS (si no está protegida) puede leer o alterar su contenido de forma trivial.",
+                extra: "Su tamaño máximo es restrictivo (~4 Kilobytes por registro), limitando su uso a tokens opacos o configuraciones simples."
+            },
+            "Caducidad Personalizada": {
+                title: "Ciclo de Vida y Expiración",
+                desc: "Parámetro Unix Timestamp enviado en la cookie que dictamina el tiempo exacto de vida útil del registro.",
+                extra: "Si se configura un tiempo en el futuro (ej. time() + 3600), la cookie persistirá incluso tras apagar el ordenador. Si se omite o se pasa un 0, se destruirá al cerrar el navegador."
+            },
+            "Dominio y Ruta": {
+                title: "Restricción de Alcance Web",
+                desc: "Configuración de seguridad y arquitectura que define qué rutas del servidor u otros subdominios tienen autorización explícita para leer el contenido de la cookie.",
+                extra: "Al establecer la ruta como '/' la cookie estará disponible a lo largo de todo el dominio especificado."
+            },
+            "Persistencia Temporal/Fija": {
+                title: "Diferencia de Persistencia",
+                desc: "Las sesiones expiran de forma predeterminada ante la inactividad del usuario (session.gc_maxlifetime) o al cerrar el explorador web.",
+                extra: "Las cookies brindan persistencia extendida real a largo plazo (días, meses o años) ideal para recordar el idioma seleccionado por el usuario."
+            },
+            "Seguridad de Datos": {
+                title: "Diferencia en el Eje de Seguridad",
+                desc: "Las sesiones ofrecen seguridad intrínseca alta debido a que el cliente nunca ve los datos crudos internos, solo posee una llave (ID).",
+                extra: "Las cookies poseen una seguridad intrínseca baja y nunca deben guardar contraseñas, roles de usuario ni datos bancarios directamente."
+            },
+            "Rendimiento de Red": {
+                title: "Impacto en Rendimiento y Tráfico",
+                desc: "Las cookies saturan el canal de red si son masivas, puesto que el navegador se ve obligado a adjuntarlas en absolutamente cada petición HTTP de imágenes, scripts y páginas del dominio.",
+                extra: "Las sesiones consumen recursos críticos de hardware en el servidor (RAM/Disco) pero mantienen las cabeceras de red sumamente ligeras."
+            },
+            "Casos de Uso Comunes": {
+                title: "Asignación Práctica en Producción",
+                desc: "Sesiones: Autenticación de usuarios protegidos, pasarelas de pago, almacenamiento intermedio de carritos de compras virtuales.",
+                extra: "Cookies: Rastreo de analíticas (Google Analytics), almacenamiento de preferencias estéticas de la interfaz (Modo Oscuro), campañas de marketing digital."
+            }
+        };
+
+        // Función para cambiar de pestañas entre las librerías pedidas
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(tabId).classList.remove('hidden');
+
+            // Actualizar estilo de botones
+            const buttons = ['mermaid-view', 'd3-view', 'gojs-view'];
+            buttons.forEach(id => {
+                const btn = document.getElementById(`btn-${id}`);
+                if (id === tabId) {
+                    btn.className = "w-full text-left px-4 py-3 rounded-xl bg-indigo-600 text-white font-medium shadow-lg shadow-indigo-600/20 transition-all flex justify-between items-center group";
+                    btn.querySelector('span:last-child').className = "text-xs bg-indigo-700 px-2 py-0.5 rounded text-indigo-200";
+                    btn.querySelector('span:last-child').innerText = "Activo";
+                } else {
+                    btn.className = "w-full text-left px-4 py-3 rounded-xl bg-slate-800 text-slate-400 hover:text-slate-200 hover:bg-slate-700/50 font-medium transition-all flex justify-between items-center";
+                    btn.querySelector('span:last-child').className = "text-xs bg-slate-900 px-2 py-0.5 rounded text-slate-500";
+                    btn.querySelector('span:last-child').innerText = "Alternativo";
+                }
+            });
+
+            if (tabId === 'd3-view') {
+                renderD3Tree();
+            } else if (tabId === 'gojs-view') {
+                renderGoJS();
+            }
+        }
+
+        // Inyectar funcionalidad de inspección dinámica a Mermaid mediante listeners
+        document.addEventListener("DOMContentLoaded", () => {
+            mermaid.initialize({ startOnLoad: true, theme: 'dark', securityLevel: 'loose' });
+            
+            // Retrasar un poco para esperar el renderizado de los SVGs de Mermaid
+            setTimeout(() => {
+                document.querySelectorAll('.node').forEach(node => {
+                    node.style.cursor = 'pointer';
+                    node.addEventListener('click', () => {
+                        const nodeText = node.querySelector('.nodeLabel').innerText.trim();
+                        updateInspector(nodeText);
+                    });
+                });
+            }, 1200);
+        });
+
+        function updateInspector(key) {
+            const data = nodeDataDetails[key] || {
+                title: key,
+                desc: "Elemento estructural del mapa conceptual de persistencia de datos.",
+                extra: "Utiliza las herramientas interactivas del tablero para profundizar en los detalles técnicos."
+            };
+            
+            document.getElementById('inspector-content').innerHTML = `
+                <div class="space-y-3">
+                    <h4 class="text-base font-bold text-white flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-indigo-500 inline-block"></span>
+                        ${data.title}
+                    </h4>
+                    <p class="text-slate-300 leading-relaxed text-xs">${data.desc}</p>
+                    <div class="p-3 bg-slate-950 border border-slate-800 rounded-xl mt-2 text-xs text-slate-400">
+                        <strong class="text-slate-300 block mb-1">Detalle de Ingeniería:</strong>
+                        ${data.extra}
+                    </div>
+                </div>
+            `;
+        }
+
+        // ==========================================
+        // IMPLEMENTACIÓN DE RENDERIZADO D3.JS
+        // ==========================================
+        function renderD3Tree() {
+            const data = {
+                name: "SESIONES Y COOKIES EN PHP",
+                color: "#2563EB", // Azul
+                children: [
+                    {
+                        name: "SESIONES",
+                        color: "#059669", // Verde
+                        children: [
+                            { name: "session_start", color: "#2563EB" }, // Azul
+                            { name: "var_superglobal $_SESSION", color: "#D97706" }, // Amarillo
+                            { name: "Almacenamiento en Servidor", color: "#059669" }, // Verde
+                            { name: "Seguridad Avanzada", color: "#DC2626" }, // Rojo
+                            { name: "session_destroy", color: "#7C3AED" } // Morado
+                        ]
+                    },
+                    {
+                        name: "COOKIES",
+                        color: "#EA580C", // Naranja
+                        children: [
+                            { name: "setcookie", color: "#2563EB" }, // Azul
+                            { name: "var_superglobal $_COOKIE", color: "#D97706" }, // Amarillo
+                            { name: "Almacenamiento en Navegador", color: "#059669" }, // Verde
+                            { name: "Caducidad Personalizada", color: "#DC2626" }, // Rojo
+                            { name: "Dominio y Ruta", color: "#7C3AED" } // Morado
+                        ]
+                    },
+                    {
+                        name: "COMPARACIÓN",
+                        color: "#EA580C", // Naranja
+                        children: [
+                            { name: "Persistencia Temporal/Fija", color: "#DB2777" }, // Rosa
+                            { name: "Seguridad de Datos", color: "#2563EB" }, // Azul
+                            { name: "Rendimiento de Red", color: "#D97706" }, // Amarillo
+                            { name: "Casos de Uso Comunes", color: "#059669" } // Verde
+                        ]
+                    }
+                ]
+            };
+
+            const svg = d3.select("#d3-canvas");
+            svg.selectAll("*").remove(); // Limpiar lienzo anterior
+
+            const width = 750;
+            const height = 500;
+            const margin = { top: 20, right: 120, bottom: 20, left: 160 };
+
+            const g = svg.append("g").attr("transform", `translate(${margin.left},${margin.top})`);
+
+            const tree = d3.tree().size([height - 40, width - margin.left - margin.right]);
+            const root = d3.hierarchy(data);
+            tree(root);
+
+            // Generación de Enlaces / Arcos estructurales
+            g.selectAll(".link")
+                .data(root.links())
+                .enter().append("path")
+                .attr("class", "link")
+                .attr("d", d3.linkHorizontal().x(d => d.y).y(d => d.x));
+
+            // Generación de Nodos vectoriales
+            const node = g.selectAll(".node-d3")
+                .data(root.descendants())
+                .enter().append("g")
+                .attr("class", "node-d3")
+                .attr("transform", d => `translate(${d.y},${d.x})`)
+                .on("click", (event, d) => {
+                    updateInspector(d.data.name);
+                });
+
+            node.append("circle")
+                .attr("r", d => d.depth === 0 ? 10 : d.depth === 1 ? 8 : 6)
+                .attr("fill", d => d.data.color)
+                .attr("stroke", "#1e293b");
+
+            node.append("text")
+                .attr("dy", "0.31em")
+                .attr("x", d => d.children ? -12 : 12)
+                .attr("text-anchor", d => d.children ? "end" : "start")
+                .text(d => d.data.name)
+                .clone(true).lower()
+                .attr("stroke", "#0f172a")
+                .attr("stroke-width", 3);
+        }
+
+        // ==========================================
+        // IMPLEMENTACIÓN DE RENDERIZADO GOJS
+        // ==========================================
+        let gojsDiagram = null;
+        function renderGoJS() {
+            if (gojsDiagram !== null) return; // Evitar reinicializaciones
+
+            const $ = go.GraphObject.make;
+            gojsDiagram = $(go.Diagram, "gojs-canvas", {
+                "undoManager.isEnabled": true,
+                layout: $(go.TreeLayout, { angle: 90, layerSpacing: 35 })
+            });
+
+            // Template de Diseño de Nodos para cumplir colores estrictos
+            gojsDiagram.nodeTemplate =
+                $(go.Node, "Auto",
+                    { 
+                        cursor: "pointer",
+                        click: (e, obj) => { updateInspector(obj.part.data.text); }
+                    },
+                    $(go.Shape, "RoundedRectangle",
+                        { strokeWidth: 1, stroke: "#334155" },
+                        new go.Binding("fill", "color")
+                    ),
+                    $(go.TextBlock,
+                        { margin: 8, stroke: "#ffffff", font: "bold 11px Inter, sans-serif" },
+                        new go.Binding("text", "text")
+                    )
+                );
+
+            // Enlaces GoJS estilizados
+            gojsDiagram.linkTemplate =
+                $(go.Link, { routing: go.Routing.Orthogonal, corner: 5 },
+                    $(go.Shape, { strokeWidth: 2, stroke: "#475569" })
+                );
+
+            // Datos de Nodos alineados a la jerarquía y colores solicitados
+            const nodeDataArray = [
+                { key: 1, text: "SESIONES Y COOKIES EN PHP", color: "#2563EB" },
+                
+                { key: 2, parent: 1, text: "SESIONES", color: "#059669" },
+                { key: 3, parent: 2, text: "session_start", color: "#2563EB" },
+                { key: 4, parent: 2, text: "var_superglobal $_SESSION", color: "#D97706" },
+                { key: 5, parent: 2, text: "Almacenamiento en Servidor", color: "#059669" },
+                { key: 6, parent: 2, text: "Seguridad Avanzada", color: "#DC2626" },
+                { key: 7, parent: 2, text: "session_destroy", color: "#7C3AED" },
+                
+                { key: 8, parent: 1, text: "COOKIES", color: "#EA580C" },
+                { key: 9, parent: 8, text: "setcookie", color: "#2563EB" },
+                { key: 10, parent: 8, text: "var_superglobal $_COOKIE", color: "#D97706" },
+                { key: 11, parent: 8, text: "Almacenamiento en Navegador", color: "#059669" },
+                { key: 12, parent: 8, text: "Caducidad Personalizada", color: "#DC2626" },
+                { key: 13, parent: 8, text: "Dominio y Ruta", color: "#7C3AED" },
+                
+                { key: 14, parent: 1, text: "COMPARACIÓN", color: "#EA580C" },
+                { key: 15, parent: 14, text: "Persistencia Temporal/Fija", color: "#DB2777" },
+                { key: 16, parent: 14, text: "Seguridad de Datos", color: "#2563EB" },
+                { key: 17, parent: 14, text: "Rendimiento de Red", color: "#D97706" },
+                { key: 18, parent: 14, text: "Casos de Uso Comunes", color: "#059669" }
+            ];
+
+            gojsDiagram.model = new go.TreeModel(nodeDataArray);
+        }
+    </script>
+</body>
+</html>
